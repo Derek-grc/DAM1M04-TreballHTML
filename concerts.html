@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Página oficial de Imagine Dragons">
+    <meta name="description" content="Página oficial de Imagine Dragons - Próximos Conciertos">
     <title>Imagine Dragons | Concerts</title>
     <link rel="icon" href="img/logo/Logo.png" type="image/svg+xml">
     <link rel="stylesheet" href="css/base.css">
@@ -45,30 +45,225 @@
 
         </div>
     </header>
+    <main class="contenedor">
+        <section class="gira" aria-labelledby="titulo-gira">
+            <header class="gira_cabecera">
+                <h1 id="titulo-gira" class="gira_titulo">LOOM World Tour 2026 [0.1.1]</h1>
+                <p class="gira_subtitulo">Haz clic en cada tarjeta para ver los detalles del recinto y entradas.</p>
+            </header>
 
-    <main>
-        <div class="conciertos">
-        <!-- Targeta 1 -->
-        <label class="cardwrap">
-            <input type="checkbox" class="flip" id="targeta1" />
-            <div class="card">
-                <div class="front">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Anvers</div>
-                    </div>
-                </div>
-                <div class="back">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Revers</div>
-                    </div>
-                </div>
+            <!-- FILTROS INTERACTIVOS SIN JAVASCRIPT (Inputs antes del contenedor .conciertos) -->
+            <input type="radio" name="filtro-conciertos" id="filtro-todos" class="filtro_radio" checked>
+            <input type="radio" name="filtro-conciertos" id="filtro-proximos" class="filtro_radio">
+            <input type="radio" name="filtro-conciertos" id="filtro-agotados" class="filtro_radio">
+            <div class="filtros" role="group" aria-label="Filtrar conciertos">
+                <label for="filtro-todos" class="filtros_boton">Todos los conciertos</label>
+                <label for="filtro-proximos" class="filtros_boton">Próximos (Disponibles)</label>
+                <label for="filtro-agotados" class="filtros_boton">Agotados</label>
             </div>
-        </label>
-        </div>
-    </main>
+            <!-- LISTADO DE CONCIERTOS (6 Tarjetas) -->
+            <div class="conciertos">
+                <!-- Tarjeta 1: Disponible -->
+                <article class="concierto concierto--disponible">
+                    <label class="cardwrap" aria-label="Concierto en Barcelona, 12 de junio">
+                        <input type="checkbox" class="flip" id="targeta1">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/barcelona.jpg"
+                                            alt="Estadi Olímpic Lluís Companys en Barcelona">
+                                        <span class="badge badge--disponible">Entradas disponibles</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-12">12 JUN 2026</time>
+                                        <h2>Barcelona, España</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Estadi Olímpic Lluís Companys</h3>
+                                        <p class="info-reverso_fecha">Viernes, 12 de Junio - 21:00h</p>
+                                        <p class="info-reverso_estado">Disponibilidad: <strong>Últimas entradas</strong>
+                                        </p>
+                                        <a href="#comprar-bcn" class="btn btn--comprar">Comprar entradas</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
 
+                <!-- Tarjeta 2: Agotado -->
+                <article class="concierto concierto--agotado">
+                    <label class="cardwrap" aria-label="Concierto en Madrid, 14 de junio - Agotado">
+                        <input type="checkbox" class="flip" id="targeta2">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/madrid.jpg"
+                                            alt="Estadio Riyadh Air Metropolitano en Madrid">
+                                        <span class="badge badge--agotado">Sold Out / Agotado</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-14">14 JUN 2026</time>
+                                        <h2>Madrid, España</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Estadio Metropolitano</h3>
+                                        <p class="info-reverso_fecha">Domingo, 14 de Junio - 21:30h</p>
+                                        <p class="info-reverso_estado">Estado: <strong>Entradas Agotadas</strong></p>
+                                        <a href="#lista-espera-mad" class="btn btn--agotado"
+                                            aria-disabled="true">Agotado (Lista de espera)</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
+
+                <!-- Tarjeta 3: Disponible -->
+                <article class="concierto concierto--disponible">
+                    <label class="cardwrap" aria-label="Concierto en Lisboa, 18 de junio">
+                        <input type="checkbox" class="flip" id="targeta3">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/lisboa.jpg" alt="Estádio da Luz en Lisboa">
+                                        <span class="badge badge--disponible">Entradas disponibles</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-18">18 JUN 2026</time>
+                                        <h2>Lisboa, Portugal</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Estádio da Luz</h3>
+                                        <p class="info-reverso_fecha">Jueves, 18 de Junio - 20:30h</p>
+                                        <p class="info-reverso_estado">Disponibilidad: <strong>Pista y Grada</strong>
+                                        </p>
+                                        <a href="#comprar-lis" class="btn btn--comprar">Comprar entradas</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
+
+                <!-- Tarjeta 4: Agotado -->
+                <article class="concierto concierto--agotado">
+                    <label class="cardwrap" aria-label="Concierto en París, 22 de junio - Agotado">
+                        <input type="checkbox" class="flip" id="targeta4">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/paris.jpg" alt="Stade de France en París">
+                                        <span class="badge badge--agotado">Sold Out / Agotado</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-22">22 JUN 2026</time>
+                                        <h2>París, Francia</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Stade de France</h3>
+                                        <p class="info-reverso_fecha">Lunes, 22 de Junio - 20:00h</p>
+                                        <p class="info-reverso_estado">Estado: <strong>Entradas Agotadas</strong></p>
+                                        <a href="#lista-espera-par" class="btn btn--agotado"
+                                            aria-disabled="true">Agotado (Consultar VIP)</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
+
+                <!-- Tarjeta 5: Disponible -->
+                <article class="concierto concierto--disponible">
+                    <label class="cardwrap" aria-label="Concierto en Londres, 26 de junio">
+                        <input type="checkbox" class="flip" id="targeta5">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/londres.jpg" alt="Wembley Stadium en Londres">
+                                        <span class="badge badge--disponible">Entradas disponibles</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-26">26 JUN 2026</time>
+                                        <h2>Londres, Reino Unido</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Wembley Stadium</h3>
+                                        <p class="info-reverso_fecha">Viernes, 26 de Junio - 19:30h</p>
+                                        <p class="info-reverso_estado">Disponibilidad: <strong>Alta</strong></p>
+                                        <a href="#comprar-lon" class="btn btn--comprar">Comprar entradas</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
+
+                <!-- Tarjeta 6: Disponible -->
+                <article class="concierto concierto--disponible">
+                    <label class="cardwrap" aria-label="Concierto en Milán, 30 de junio">
+                        <input type="checkbox" class="flip" id="targeta6">
+                        <div class="card">
+                            <div class="front">
+                                <div class="polaroid">
+                                    <div class="photo">
+                                        <img src="img/concerts/milan.jpg" alt="Ippodromo SNAI La Maura en Milán">
+                                        <span class="badge badge--disponible">Entradas disponibles</span>
+                                    </div>
+                                    <div class="caption">
+                                        <time datetime="2026-06-30">30 JUN 2026</time>
+                                        <h2>Milán, Italia</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="back">
+                                <div class="polaroid">
+                                    <div class="info-reverso">
+                                        <h3>Ippodromo SNAI La Maura</h3>
+                                        <p class="info-reverso_fecha">Martes, 30 de Junio - 21:00h</p>
+                                        <p class="info-reverso_estado">Disponibilidad: <strong>Disponible</strong></p>
+                                        <a href="#comprar-mil" class="btn btn--comprar">Comprar entradas</a>
+                                    </div>
+                                    <div class="caption">Pulsa para volver</div>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </article>
+
+            </div>
+        </section>
+    </main>
     <footer class="footer">
         <div class="footer__contenedor contenedor">
 
