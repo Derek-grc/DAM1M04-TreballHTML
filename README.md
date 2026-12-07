@@ -1,8 +1,13 @@
 # DAM1M04-TreballHTML
+Projecto sobre la implementacicon de una web musical,
+de imagine dragons.
 ## Integrantes del projecto
 - Derek Ríos
 - Greyber Zambrano
 - Tommy Ye
+## Como Entrar en la Web
+Usted puede entrar a la web Aqui:
+ - https://gzambranomendez.ieti.site/
 ## Artista
 **imagine dragons**
 ### Descripción
