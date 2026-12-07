@@ -25,7 +25,6 @@
                 <span>Imagine Dragons</span>
             </a>
 
-            <!-- El checkbox debe ir ANTES del label y del nav (usamos ~) -->
             <input type="checkbox" id="menu-toggle" class="menu__check">
             <label for="menu-toggle" class="menu__boton" aria-label="Abrir o cerrar el menú">
                 <span class="menu__barra"></span>
@@ -45,33 +44,219 @@
 
         </div>
     </header>
-
     <main>
-        <div class="conciertos">
-        <!-- Targeta 1 -->
-        <label class="cardwrap">
-            <input type="checkbox" class="flip" id="targeta1" />
-            <div class="card">
-                <div class="front">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Anvers</div>
-                    </div>
-                </div>
-                <div class="back">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Revers</div>
-                    </div>
-                </div>
-            </div>
-        </label>
-        </div>
-    </main>
+    <h1>Conciertos</h1>
 
+    <!-- FILTROS (sin JS, con radios) -->
+    <div class="filtros" role="group" aria-label="Filtrar conciertos">
+        <input type="radio" name="filtro" id="f-todos" class="filtros-radio" checked>
+        <input type="radio" name="filtro" id="f-proximos" class="filtros-radio">
+        <input type="radio" name="filtro" id="f-agotados" class="filtros-radio">
+
+        <div class="filtros-botones">
+            <label for="f-todos" class="filtros-boton">Todos</label>
+            <label for="f-proximos" class="filtros-boton">Próximos</label>
+            <label for="f-agotados" class="filtros-boton">Agotados</label>
+        </div>
+
+        <div class="conciertos">
+
+            <label class="cardwrap">
+                <input type="checkbox" class="flip" id="targeta1" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder1.png')"></div>
+                            <div class="caption">Toronto</div>
+                            <div class="info">
+                                <p class="date">21 mayo 2026</p>
+                                <p class="venue">RBC Amphitheatre</p>
+                                <p class="avail">Entradas disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder8.png')"></div>
+                            <div class="caption">Toronto</div>
+                            <div class="info">
+                                <p class="price">Desde 95 CAD</p>
+                                <a href="#" class="btn">Comprar entradas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap">
+                <input type="checkbox" class="flip" id="targeta2" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder2.png')"></div>
+                            <div class="caption">Abu Dhabi</div>
+                            <div class="info">
+                                <p class="date">05 diciembre 2026</p>
+                                <p class="venue">Etihad Park, Yas Island</p>
+                                <p class="avail">Entradas disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder9.png')"></div>
+                            <div class="caption">Abu Dhabi</div>
+                            <div class="info">
+                                <p class="price">Desde 379 AED</p>
+                                <a href="#" class="btn">Comprar entradas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap">
+                <input type="checkbox" class="flip" id="targeta3" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder3.png')"></div>
+                            <div class="caption">Highland, CA</div>
+                            <div class="info">
+                                <p class="date">23 julio 2026</p>
+                                <p class="venue">Yaamava Theater</p>
+                                <p class="avail avail--few">Quedan pocas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder10.png')"></div>
+                            <div class="caption">Highland, CA</div>
+                            <div class="info">
+                                <p class="price">Desde 120 USD</p>
+                                <a href="#" class="btn">Comprar entradas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap cardwrap--soldout" data-estado="agotado">
+                <input type="checkbox" class="flip" id="targeta4" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder4.png')"></div>
+                            <span class="badge">AGOTADO</span>
+                            <div class="caption">Londres</div>
+                            <div class="info">
+                                <p class="date">12 julio 2026</p>
+                                <p class="venue">The O2 Arena</p>
+                                <p class="avail avail--soldout">Agotado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder11.png')"></div>
+                            <div class="caption">Londres</div>
+                            <div class="info">
+                                <p class="price">Desde 85 £</p>
+                                <button class="btn btn--disabled" disabled>Agotado</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap">
+                <input type="checkbox" class="flip" id="targeta5" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder5.png')"></div>
+                            <div class="caption">Ciudad de México</div>
+                            <div class="info">
+                                <p class="date">18 septiembre 2026</p>
+                                <p class="venue">Foro Sol</p>
+                                <p class="avail">Entradas disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder12.png')"></div>
+                            <div class="caption">Ciudad de México</div>
+                            <div class="info">
+                                <p class="price">Desde 1.200 MXN</p>
+                                <a href="#" class="btn">Comprar entradas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap cardwrap--soldout" data-estado="agotado">
+                <input type="checkbox" class="flip" id="targeta6" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder6.png')"></div>
+                            <span class="badge">AGOTADO</span>
+                            <div class="caption">Madrid</div>
+                            <div class="info">
+                                <p class="date">25 octubre 2026</p>
+                                <p class="venue">WiZink Center</p>
+                                <p class="avail avail--soldout">Agotado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder13.png')"></div>
+                            <div class="caption">Madrid</div>
+                            <div class="info">
+                                <p class="price">Desde 70 €</p>
+                                <button class="btn btn--disabled" disabled>Agotado</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+            <label class="cardwrap">
+                <input type="checkbox" class="flip" id="targeta7" />
+                <div class="card">
+                    <div class="front">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder7.png')"></div>
+                            <div class="caption">Buenos Aires</div>
+                            <div class="info">
+                                <p class="date">08 noviembre 2026</p>
+                                <p class="venue">Estadio Vélez Sarsfield</p>
+                                <p class="avail">Entradas disponibles</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div class="polaroid">
+                            <div class="photo" style="background-image: url('img/conciertos/placeholder14.png')"></div>
+                            <div class="caption">Buenos Aires</div>
+                            <div class="info">
+                                <p class="price">Desde 45.000 ARS</p>
+                                <a href="#" class="btn">Comprar entradas</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </label>
+
+        </div>
+    </div>
+</main>
     <footer class="footer">
         <div class="footer__contenedor contenedor">
-
             <ul class="redes" aria-label="Redes sociales">
                 <li>
                     <a href="https://www.instagram.com/imaginedragons/" class="redes__enlace" target="_blank"
@@ -113,12 +298,9 @@
                     </a>
                 </li>
             </ul>
-
             <p class="footer__copy">&copy; 2026 Imagine Dragons. Proyecto académico sin fines comerciales.</p>
-
         </div>
     </footer>
 
 </body>
-
 </html>
