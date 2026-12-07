@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Página oficial de Imagine Dragons">
+    <meta name="description" content="Página oficial de Imagine Dragons - Próximos Conciertos">
     <title>Imagine Dragons | Concerts</title>
     <link rel="icon" href="img/logo/Logo.png" type="image/svg+xml">
     <link rel="stylesheet" href="css/base.css">
@@ -25,7 +25,6 @@
                 <span>Imagine Dragons</span>
             </a>
 
-            <!-- El checkbox debe ir ANTES del label y del nav (usamos ~) -->
             <input type="checkbox" id="menu-toggle" class="menu__check">
             <label for="menu-toggle" class="menu__boton" aria-label="Abrir o cerrar el menú">
                 <span class="menu__barra"></span>
@@ -45,79 +44,277 @@
 
         </div>
     </header>
-
     <main>
-        <div class="conciertos">
-        <!-- Targeta 1 -->
-        <label class="cardwrap">
-            <input type="checkbox" class="flip" id="targeta1" />
-            <div class="card">
-                <div class="front">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Anvers</div>
-                    </div>
-                </div>
-                <div class="back">
-                    <div class="polaroid">
-                        <div class="photo"></div>
-                        <div class="caption">Revers</div>
-                    </div>
-                </div>
+        <h1>Conciertos</h1>
+
+        <!-- FILTROS (sin JS, con radios) -->
+        <div class="filtros" role="group" aria-label="Filtrar conciertos">
+            <input type="radio" name="filtro" id="f-todos" class="filtros-radio" checked>
+            <input type="radio" name="filtro" id="f-proximos" class="filtros-radio">
+            <input type="radio" name="filtro" id="f-agotados" class="filtros-radio">
+
+            <div class="filtros-botones">
+                <label for="f-todos" class="filtros-boton">Todos</label>
+                <label for="f-proximos" class="filtros-boton">Próximos</label>
+                <label for="f-agotados" class="filtros-boton">Agotados</label>
             </div>
-        </label>
+
+            <div class="conciertos">
+
+                <label class="cardwrap">
+                    <input type="checkbox" class="flip" id="targeta1" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder1.png')">
+                                </div>
+                                <div class="caption">Toronto</div>
+                                <div class="info">
+                                    <p class="date">21 mayo 2026</p>
+                                    <p class="venue">RBC Amphitheatre</p>
+                                    <p class="avail">Entradas disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder8.png')">
+                                </div>
+                                <div class="caption">Toronto</div>
+                                <div class="info">
+                                    <p class="price">Desde 95 CAD</p>
+                                    <a href="#" class="btn">Comprar entradas</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap">
+                    <input type="checkbox" class="flip" id="targeta2" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder2.png')">
+                                </div>
+                                <div class="caption">Abu Dhabi</div>
+                                <div class="info">
+                                    <p class="date">05 diciembre 2026</p>
+                                    <p class="venue">Etihad Park, Yas Island</p>
+                                    <p class="avail">Entradas disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder9.png')">
+                                </div>
+                                <div class="caption">Abu Dhabi</div>
+                                <div class="info">
+                                    <p class="price">Desde 379 AED</p>
+                                    <a href="#" class="btn">Comprar entradas</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap">
+                    <input type="checkbox" class="flip" id="targeta3" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder3.png')">
+                                </div>
+                                <div class="caption">Highland, CA</div>
+                                <div class="info">
+                                    <p class="date">23 julio 2026</p>
+                                    <p class="venue">Yaamava Theater</p>
+                                    <p class="avail avail--few">Quedan pocas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder10.png')">
+                                </div>
+                                <div class="caption">Highland, CA</div>
+                                <div class="info">
+                                    <p class="price">Desde 120 USD</p>
+                                    <a href="#" class="btn">Comprar entradas</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap cardwrap--soldout" data-estado="agotado">
+                    <input type="checkbox" class="flip" id="targeta4" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder4.png')">
+                                </div>
+                                <span class="badge">AGOTADO</span>
+                                <div class="caption">Londres</div>
+                                <div class="info">
+                                    <p class="date">12 julio 2026</p>
+                                    <p class="venue">The O2 Arena</p>
+                                    <p class="avail avail--soldout">Agotado</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder11.png')">
+                                </div>
+                                <div class="caption">Londres</div>
+                                <div class="info">
+                                    <p class="price">Desde 85 £</p>
+                                    <button class="btn btn--disabled" disabled>Agotado</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap">
+                    <input type="checkbox" class="flip" id="targeta5" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder5.png')">
+                                </div>
+                                <div class="caption">Ciudad de México</div>
+                                <div class="info">
+                                    <p class="date">18 septiembre 2026</p>
+                                    <p class="venue">Foro Sol</p>
+                                    <p class="avail">Entradas disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder12.png')">
+                                </div>
+                                <div class="caption">Ciudad de México</div>
+                                <div class="info">
+                                    <p class="price">Desde 1.200 MXN</p>
+                                    <a href="#" class="btn">Comprar entradas</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap cardwrap--soldout" data-estado="agotado">
+                    <input type="checkbox" class="flip" id="targeta6" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder6.png')">
+                                </div>
+                                <span class="badge">AGOTADO</span>
+                                <div class="caption">Madrid</div>
+                                <div class="info">
+                                    <p class="date">25 octubre 2026</p>
+                                    <p class="venue">WiZink Center</p>
+                                    <p class="avail avail--soldout">Agotado</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder13.png')">
+                                </div>
+                                <div class="caption">Madrid</div>
+                                <div class="info">
+                                    <p class="price">Desde 70 €</p>
+                                    <button class="btn btn--disabled" disabled>Agotado</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="cardwrap">
+                    <input type="checkbox" class="flip" id="targeta7" />
+                    <div class="card">
+                        <div class="front">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder7.png')">
+                                </div>
+                                <div class="caption">Buenos Aires</div>
+                                <div class="info">
+                                    <p class="date">08 noviembre 2026</p>
+                                    <p class="venue">Estadio Vélez Sarsfield</p>
+                                    <p class="avail">Entradas disponibles</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div class="polaroid">
+                                <div class="photo" style="background-image: url('img/conciertos/placeholder14.png')">
+                                </div>
+                                <div class="caption">Buenos Aires</div>
+                                <div class="info">
+                                    <p class="price">Desde 45.000 ARS</p>
+                                    <a href="#" class="btn">Comprar entradas</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+
+            </div>
         </div>
-    </main>
-
-    <footer class="footer">
-        <div class="footer__contenedor contenedor">
-
-            <ul class="redes" aria-label="Redes sociales">
-                <li>
-                    <a href="https://www.instagram.com/imaginedragons/" class="redes__enlace" target="_blank"
-                        rel="noopener" aria-label="Instagram">
-                        <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <rect x="3" y="3" width="18" height="18" rx="5" />
-                            <circle cx="12" cy="12" r="4" />
-                            <circle class="redes__relleno" cx="17.5" cy="6.5" r="1" />
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.tiktok.com/@imaginedragons?lang=es" class="redes__enlace" target="_blank"
-                        rel="noopener" aria-label="TikTok">
-                        <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" />
-                            <path d="M14 4c.5 2.5 2 4 5 4.2" />
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.youtube.com/channel/UCT9zcQNlyht7fRlcjmflRSA" class="redes__enlace"
-                        target="_blank" rel="noopener" aria-label="YouTube">
-                        <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <rect x="2" y="5" width="20" height="14" rx="4" />
-                            <path class="redes__relleno" d="M10 9l5 3-5 3z" />
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://open.spotify.com/artist/53XhwfbYqKCa1cC15pYq2q?autoplay=true" class="redes__enlace"
-                        target="_blank" rel="noopener" aria-label="Spotify">
-                        <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M7 9.5c3.5-1 7.5-.7 10.5 1" />
-                            <path d="M7.5 12.8c3-.8 6-.5 8.5 1" />
-                            <path d="M8 16c2.5-.6 5-.4 7 .8" />
-                        </svg>
-                    </a>
-                </li>
-            </ul>
-
-            <p class="footer__copy">&copy; 2026 Imagine Dragons. Proyecto académico sin fines comerciales.</p>
-
-        </div>
-    </footer>
+        </main>
+        <footer class="footer">
+            <div class="footer__contenedor contenedor">
+                <ul class="redes" aria-label="Redes sociales">
+                    <li>
+                        <a href="https://www.instagram.com/imaginedragons/" class="redes__enlace" target="_blank"
+                            rel="noopener" aria-label="Instagram">
+                            <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle class="redes__relleno" cx="17.5" cy="6.5" r="1" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.tiktok.com/@imaginedragons?lang=es" class="redes__enlace" target="_blank"
+                            rel="noopener" aria-label="TikTok">
+                            <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5" />
+                                <path d="M14 4c.5 2.5 2 4 5 4.2" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/channel/UCT9zcQNlyht7fRlcjmflRSA" class="redes__enlace"
+                            target="_blank" rel="noopener" aria-label="YouTube">
+                            <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="2" y="5" width="20" height="14" rx="4" />
+                                <path class="redes__relleno" d="M10 9l5 3-5 3z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com/artist/53XhwfbYqKCa1cC15pYq2q?autoplay=true"
+                            class="redes__enlace" target="_blank" rel="noopener" aria-label="Spotify">
+                            <svg class="redes__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M7 9.5c3.5-1 7.5-.7 10.5 1" />
+                                <path d="M7.5 12.8c3-.8 6-.5 8.5 1" />
+                                <path d="M8 16c2.5-.6 5-.4 7 .8" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+                <p class="footer__copy">&copy; 2026 Imagine Dragons. Proyecto académico sin fines comerciales.</p>
+            </div>
+        </footer>
 
 </body>
 
