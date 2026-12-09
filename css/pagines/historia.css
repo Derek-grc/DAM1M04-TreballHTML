@@ -151,13 +151,11 @@
         align-items: center;
         z-index: 6;
         background: transparent;
-
         .dot {
             position: relative;
             display: flex;
             align-items: center;
             background: transparent;
-
             &::before {
                 content: "";
                 width: var(--dot-size);
@@ -169,7 +167,6 @@
                 box-shadow: 0 0 0 0.2rem #111;
                 z-index: 1;
             }
-
             &:hover::before {
                 border-color: #fff;
                 transform: scale(1.5);

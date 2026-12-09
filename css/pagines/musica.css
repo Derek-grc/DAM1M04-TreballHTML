@@ -1,0 +1,133 @@
+/* ==========================================================
+   musica.css
+   Pestañas álbumes/sencillos, catálogo en flexbox y reproductor
+   ========================================================== */
+
+/* 1. Pestañas sin JS ----------------------------------------- */
+.pestanas__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pestanas__controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-s);
+  margin-bottom: var(--espacio-l);
+}
+
+.pestanas__etiqueta {
+  padding: 0.65rem 1.4rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pestanas__etiqueta:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-acento);
+}
+
+.pestanas__panel {
+  display: none;
+}
+
+#tab-albumes:checked ~ .pestanas__controles label[for="tab-albumes"],
+#tab-sencillos:checked ~ .pestanas__controles label[for="tab-sencillos"] {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-texto);
+}
+
+#tab-albumes:checked ~ .pestanas__paneles .pestanas__panel--albumes,
+#tab-sencillos:checked ~ .pestanas__paneles .pestanas__panel--sencillos {
+  display: block;
+}
+
+/* 2. Catálogo en Flexbox ------------------------------------- */
+.catalogo-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-m);
+}
+
+.tarjeta-musica {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 260px;
+  max-width: 320px;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-musica:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-acento);
+}
+
+.tarjeta-musica__portada {
+  overflow: hidden;
+  background-color: var(--color-superficie-alt);
+}
+
+.tarjeta-musica__imagen {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.tarjeta-musica:hover .tarjeta-musica__imagen {
+  transform: scale(1.05);
+}
+
+.tarjeta-musica__cuerpo {
+  padding: var(--espacio-m);
+}
+
+.tarjeta-musica__titulo {
+  margin-block: var(--espacio-xs);
+}
+
+/* 3. Reproductor centrado ------------------------------------ */
+.reproductor-destacado {
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-borde);
+}
+
+.reproductor__marco {
+  display: flex;
+  justify-content: center;
+}
+
+.reproductor__iframe {
+  width: 100%;
+  max-width: 720px;
+  height: 352px;
+  margin-inline: auto;
+  border: 0;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* 4. Media queries ------------------------------------------- */
+@media (max-width: 768px) {
+  .tarjeta-musica {
+    flex: 1 1 100%;
+    max-width: 420px;
+  }
+
+  .reproductor__iframe {
+    height: 352px;
+  }
+}
