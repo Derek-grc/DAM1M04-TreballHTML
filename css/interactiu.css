@@ -75,3 +75,41 @@
 .hero__check:not(:checked) ~ * .anim-latido {
   animation-play-state: paused;
 }
+
+/* 3. Segundo control con radio y :checked ------------------- */
+.modo-efecto__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modo-efecto__opcion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--espacio-s);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion), transform var(--transicion);
+}
+
+.modo-efecto__opcion:hover,
+.modo-efecto__radio:focus + .modo-efecto__opcion {
+  border-color: var(--color-secundario);
+  transform: translateY(-2px);
+}
+
+.modo-efecto__radio:checked + .modo-efecto__opcion {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+/* Ejemplo: desactivar/pausar un efecto visual concreto según el radio marcado */
+#efecto-off:checked ~ * .revelar,
+#efecto-off:checked ~ * .revelar-portada {
+  animation-play-state: paused;
+  opacity: 1;
+}
