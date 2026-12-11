@@ -46,6 +46,182 @@
     </header>
 
     <main>
+      <!-- ===== CABECERA Y PESTAÑAS DE DISCOGRAFÍA ===== -->
+        <section class="seccion discografia" aria-labelledby="musica-titulo">
+            <div class="contenedor">
+
+                <div class="seccion__cabecera">
+                    <p class="subtitulo">Catálogo musical</p>
+                    <h1 id="musica-titulo">Música</h1>
+                    <h2>¡El álbum más reciente!</h2>
+                </div>
+     
+                <article class="tarjeta-musica">
+                    <div class="tarjeta-musica__portada">
+                        <img src="img/albums/album7.jpg"
+                            alt="Portada de Loom"
+                            class="tarjeta-musica__imagen"
+                            width="400" height="400">
+                    </div>
+                    <div class="tarjeta-musica__cuerpo">
+                        <p class="tarjeta__meta">2025 · Álbum más reciente</p>
+                        <h2 class="tarjeta-musica__titulo">Reflections (From The Vault Of Smoke + Mirrors)</h2>
+                        <p class="texto-suave">
+                            Lo más reciente de la banda, un álbum recopilatorio que celebra el  10.º aniversario de su segundo disco de estudio, Smoke + Mirrors.
+                        </p>
+                    </div>
+                </article>
+                <br><br>
+
+                <!-- Radios ANTES de los labels y paneles para controlarlos con CSS (~) -->
+                <input type="radio" name="pestana-musica" id="tab-albumes" class="pestanas__radio" checked>
+                <input type="radio" name="pestana-musica" id="tab-sencillos" class="pestanas__radio">
+
+                <div class="pestanas__controles" role="tablist" aria-label="Filtrar por formato">
+                    <label for="tab-albumes" class="pestanas__etiqueta">Álbumes</label>
+                    <label for="tab-sencillos" class="pestanas__etiqueta">Sencillos</label>
+                </div>
+
+                <div class="pestanas__paneles">
+
+                    <!-- PANEL ÁLBUMES -->
+                    <div class="pestanas__panel pestanas__panel--albumes" id="panel-albumes">
+                        <div class="catalogo-flex">
+
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/album1.png" alt="Portada de Night Visions" class="tarjeta-musica__imagen" width="400" height="400"></img>
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2012 · Álbum</p>
+                                    <h2 class="tarjeta-musica__titulo">Night Visions</h2>
+                                    <p class="texto-suave"> El disco debut y a la vez el más famoso de la banda.</p>
+                                </div>
+                            </article>
+                            <br>
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/album3.png" alt="Portada de Evolved" class="tarjeta-musica__imagen" width="400" height="400"></img>
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2017 · Álbum</p>
+                                    <h2 class="tarjeta-musica__titulo">Evolved</h2>
+                                    <p class="texto-suave">
+                                        Album exitoso tanto a nivel comercial cómo número de reproducciones, incluyendo temas cómo Believer y Thunder
+                                </div>
+                            </article>
+                            <br>
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/album5.png"
+                                        alt="Portada de Mercury – Acts 1 & 2"
+                                        class="tarjeta-musica__imagen"
+                                        width="400" height="400">
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2015 · Doble álbum</p>
+                                    <h2 class="tarjeta-musica__titulo">Mercury – Acts 1 &amp; 2</h2>
+                                    <p class="texto-suave">
+                                        Proyecto doble centrado en el duelo, la identidad y la superación personal.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- PANEL SENCILLOS -->
+                    <div class="pestanas__panel pestanas__panel--sencillos" id="panel-sencillos">
+                        <div class="catalogo-flex">
+
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/sencillo1.png"
+                                        alt="Portada del sencillo Radioactive"
+                                        class="tarjeta-musica__imagen"
+                                        width="400" height="400">
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2012 · Sencillo</p>
+                                    <h2 class="tarjeta-musica__titulo">Radioactive</h2>
+                                    <p class="texto-suave">
+                                        El tema que los catapultó a la fama mundial, ganó un Grammy a la mejor interpretación de rock y pasó 87 semanas en el Billboard Hot 100.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/sencillo2.png"
+                                        alt="Portada del sencillo Enemy"
+                                        class="tarjeta-musica__imagen"
+                                        width="400" height="400">
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2021 · Sencillo</p>
+                                    <h2 class="tarjeta-musica__titulo">Enemy</h2>
+                                    <p class="texto-suave">
+                                        Éxito global con un bajo marcado y una letra sobre la tensión interna y el entorno, en colaboración con Arcane.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/sencillo3.png"
+                                        alt="Portada del sencillo Believer"
+                                        class="tarjeta-musica__imagen"
+                                        width="400" height="400">
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2017 · Sencillo</p>
+                                    <h2 class="tarjeta-musica__titulo">Believer</h2>
+                                    <p class="texto-suave">
+                                        Uno de los temas más representativos de la banda, construido sobre percusión y fuerza vocal.
+                                    </p>
+                                </div>
+                            </article>
+
+                            <article class="tarjeta-musica revelar">
+                                <div class="tarjeta-musica__portada">
+                                    <img src="img/albums/sencillo4.png"
+                                        alt="Portada del sencillo Thunder"
+                                        class="tarjeta-musica__imagen"
+                                        width="400" height="400">
+                                </div>
+                                <div class="tarjeta-musica__cuerpo">
+                                    <p class="tarjeta__meta">2017 · Sencillo</p>
+                                    <h2 class="tarjeta-musica__titulo">Thunder</h2>
+                                    <p class="texto-suave">
+                                        Otro de los pilares de su etapa más masiva en listas y plataformas de streaming.
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== REPRODUCTOR EMBED ===== -->
+        <section class="seccion reproductor-destacado" aria-labelledby="reproductor-titulo">
+            <div class="contenedor">
+                <div class="seccion__cabecera">
+                    <p class="subtitulo">Escucha directa</p>
+                    <h2 id="reproductor-titulo">Reproductor en Spotify</h2>
+                </div>
+
+                <div class="reproductor__marco">
+                    <iframe
+                        class="reproductor__iframe"
+                        src="https://open.spotify.com/embed/artist/53XhwfbYqKCa1cC15pYq2q?utm_source=generator"
+                        title="Reproductor de Spotify de Imagine Dragons"
+                        loading="lazy"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                    </iframe>
+                </div>
+            </div>
+        </section>
     </main>
 
    <footer class="footer">

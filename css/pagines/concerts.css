@@ -1,0 +1,354 @@
+:root {
+    --color-card-bg: color-mix(in srgb, var(--color-borde) 40%, transparent);
+    --color-text-light: #fff;
+    --color-text-muted: #ccc;
+    --color-accent: #ec7927;
+    --color-accent-hover: #ffd9be;
+    --color-disabled-bg: #3a3a3a;
+    --color-disabled-text: #777;
+    --color-shadow: rgba(0, 0, 0, 0.3);
+    --color-shadow-hover: rgba(0, 0, 0, 0.35);
+    --color-shadow-back: rgba(0, 0, 0, 0.45);
+    --color-badge-shadow: rgba(230, 57, 70, 0.5);
+    --color-border-soft: rgba(255, 255, 255, 0.15);
+    --color-border-strong: rgba(255, 255, 255, 0.25);
+}
+
+h1 {
+    justify-self: center;
+}
+
+.filtros {
+    width: min(100% - 2rem, 1100px);
+    margin: 2rem auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.filtros-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.filtros-botones {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border-soft);
+}
+
+.filtros-boton {
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.filtros-boton:hover {
+    color: var(--color-text-light);
+    border-color: var(--color-border-strong);
+    transform: translateY(-2px);
+}
+
+#f-todos:checked~.filtros-botones label[for="f-todos"],
+#f-proximos:checked~.filtros-botones label[for="f-proximos"],
+#f-agotados:checked~.filtros-botones label[for="f-agotados"] {
+    background: var(--color-accent);
+    color: var(--color-text-light);
+    border-color: var(--color-accent);
+    box-shadow: 0 0.4rem 1rem var(--color-badge-shadow);
+    transform: translateY(-2px) scale(1.04);
+}
+
+.filtros-radio:focus-visible~.filtros-botones label {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+#f-proximos:checked~.conciertos .cardwrap--soldout {
+    display: none;
+}
+
+#f-agotados:checked~.conciertos .cardwrap:not(.cardwrap--soldout) {
+    display: none;
+}
+
+.conciertos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    perspective: 12rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem 3rem;
+    width: 100%;
+}
+
+.cardwrap {
+    display: block;
+    cursor: pointer;
+    animation: visible 0.35s ease both;
+}
+
+@keyframes visible {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cardwrap .flip {
+    display: none;
+}
+
+.cardwrap:hover .card {
+    transform: scale(1.03) rotateZ(-1deg);
+}
+
+.cardwrap:hover .polaroid {
+    box-shadow: 0 1.125rem 2.75rem var(--color-shadow-hover);
+}
+
+.cardwrap:has(#targeta1:checked) .card,
+.cardwrap:has(#targeta2:checked) .card,
+.cardwrap:has(#targeta3:checked) .card,
+.cardwrap:has(#targeta4:checked) .card,
+.cardwrap:has(#targeta5:checked) .card,
+.cardwrap:has(#targeta6:checked) .card,
+.cardwrap:has(#targeta7:checked) .card {
+    transform: rotateY(180deg);
+}
+
+.cardwrap .card {
+    height: 22rem;
+    width: 11rem;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.cardwrap .card .front,
+.cardwrap .card .back {
+    align-items: center;
+    backface-visibility: hidden;
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+}
+
+.cardwrap .card .front .polaroid,
+.cardwrap .card .back .polaroid {
+    background: var(--color-card-bg);
+    border-radius: 1rem;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0.9rem;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
+}
+
+.cardwrap .card .front .polaroid .photo,
+.cardwrap .card .back .polaroid .photo {
+    width: 100%;
+    flex: 1;
+    border-radius: 0.6rem;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.cardwrap .card .front .polaroid .caption,
+.cardwrap .card .back .polaroid .caption {
+    color: var(--color-text-light);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 0.65rem;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+.cardwrap .card .front .polaroid .info,
+.cardwrap .card .back .polaroid .info {
+    text-align: center;
+    margin-top: 0.4rem;
+}
+
+.cardwrap .card .front .polaroid .info .date,
+.cardwrap .card .front .polaroid .info .venue,
+.cardwrap .card .front .polaroid .info .price,
+.cardwrap .card .front .polaroid .info .avail,
+.cardwrap .card .back .polaroid .info .date,
+.cardwrap .card .back .polaroid .info .venue,
+.cardwrap .card .back .polaroid .info .price,
+.cardwrap .card .back .polaroid .info .avail {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    margin: 0.15rem 0;
+    line-height: 1.4;
+}
+
+.cardwrap .card .front .polaroid .info .date,
+.cardwrap .card .back .polaroid .info .date {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.cardwrap .card .front .polaroid .info .price,
+.cardwrap .card .back .polaroid .info .price {
+    color: var(--color-text-light);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.cardwrap .card .front .polaroid .info .avail {
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6ee7a0;
+}
+
+.cardwrap .card .front .polaroid .info .avail--few {
+    color: #fbbf24;
+}
+
+.cardwrap .card .front .polaroid .info .avail--soldout {
+    color: #ef4444;
+}
+
+.cardwrap .card .front .polaroid .btn,
+.cardwrap .card .back .polaroid .btn {
+    display: block;
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.6rem;
+    background: var(--color-accent);
+    color: var(--color-text-light);
+    text-decoration: none;
+    border-radius: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.cardwrap .card .front .polaroid .btn:hover,
+.cardwrap .card .back .polaroid .btn:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-0.0625rem);
+}
+
+.cardwrap .card .front .polaroid .btn--disabled,
+.cardwrap .card .back .polaroid .btn--disabled {
+    background: var(--color-disabled-bg);
+    color: var(--color-disabled-text);
+    cursor: not-allowed;
+}
+
+.cardwrap .card .front .polaroid .btn--disabled:hover,
+.cardwrap .card .back .polaroid .btn--disabled:hover {
+    background: var(--color-disabled-bg);
+    transform: none;
+}
+
+.cardwrap .card .front .polaroid .badge,
+.cardwrap .card .back .polaroid .badge {
+    position: absolute;
+    top: 1.3rem;
+    right: 1.3rem;
+    background: var(--color-accent);
+    color: var(--color-text-light);
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    letter-spacing: 0.08em;
+    z-index: 2;
+    box-shadow: 0 0.125rem 0.5rem var(--color-badge-shadow);
+}
+
+.cardwrap .card .back {
+    transform: rotateY(180deg);
+}
+
+.cardwrap .card .back .polaroid {
+    background: var(--color-card-bg);
+    border: 0.0625rem solid var(--color-border-soft);
+    box-shadow:
+        0 0.5rem 1.5rem var(--color-shadow-back),
+        inset 0 0.0625rem 0 var(--color-border-strong);
+}
+
+.cardwrap .card .back .polaroid .photo {
+    border: 0.0625rem solid var(--color-border-soft);
+}
+
+/* Esgotats */
+.cardwrap--soldout .front .photo {
+    filter: grayscale(100%) brightness(0.7);
+}
+
+.cardwrap--soldout .caption,
+.cardwrap--soldout .info {
+    opacity: 0.6;
+}
+
+@media (max-width: 37.5rem) {
+    .conciertos {
+        gap: 1rem;
+        padding: 1rem 0.5rem 2rem;
+    }
+
+    .cardwrap .card {
+        width: 9rem;
+        height: 18rem;
+    }
+
+    .cardwrap .card .front .polaroid .caption,
+    .cardwrap .card .back .polaroid .caption {
+        font-size: 0.85rem;
+    }
+
+    .filtros-boton {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.75rem;
+    }
+}
