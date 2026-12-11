@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 #subtitle {
     margin-top: 3rem;
     text-align: center;
@@ -327,4 +328,420 @@
             left: calc(100% + 0.4rem);
         }
     }
+=======
+/* ==========================================================
+   historia.css
+   Biografía, trayectoria y línea temporal interactiva
+   (radio + :checked, sin JavaScript)
+   ========================================================== */
+
+/* 1. Introducción -------------------------------------------- */
+.historia-intro {
+  padding-block: var(--espacio-xl) var(--espacio-l);
+}
+
+.historia-intro__bloques {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--espacio-m);
+}
+
+.bloque-texto {
+  flex: 1 1 20rem;
+  padding: var(--espacio-m);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-acento);
+  border-radius: var(--radio);
+}
+
+.bloque-texto--ancho {
+  flex: 2 1 28rem;
+  border-top-color: var(--color-secundario);
+}
+
+.bloque-texto__titulo {
+  margin-bottom: var(--espacio-s);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  color: var(--color-secundario);
+}
+
+.bloque-texto p {
+  max-width: 65ch;
+}
+
+/* Datos rápidos */
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-m);
+  margin-top: var(--espacio-l);
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 10rem;
+  padding: var(--espacio-s);
+  text-align: center;
+}
+
+.dato__valor {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-acento);
+}
+
+.dato__etiqueta {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+/* 2. Línea temporal: estructura ------------------------------ */
+.linea-tiempo {
+  padding-block: var(--espacio-l) var(--espacio-xl);
+}
+
+.cronologia {
+  --marca: 1.25rem;
+  --relleno-punto: 0.5rem;
+  --tiempo-hito: 0.6s;
+  position: relative;
+}
+
+/* Los radios siguen siendo enfocables (teclado), pero no se ven */
+.cronologia__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 3. Línea temporal: pista y puntos -------------------------- */
+.cronologia__pista {
+  position: relative;
+  margin-bottom: var(--espacio-m);
+}
+
+/* La línea va del centro del primer punto al del último
+   (8 puntos iguales: 100% / 14 a cada lado) */
+.cronologia__linea {
+  position: absolute;
+  top: calc(var(--relleno-punto) + var(--marca) / 2 - 2px);
+  left: calc(100% / 14);
+  right: calc(100% / 14);
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--color-borde);
+}
+
+.cronologia__progreso {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-acento), var(--color-secundario));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--tiempo-hito) ease-in-out;
+}
+
+.cronologia__puntos {
+  position: relative;
+  display: flex;
+}
+
+.punto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding-top: var(--relleno-punto);
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.punto__marca {
+  width: var(--marca);
+  height: var(--marca);
+  border: 3px solid var(--color-borde);
+  border-radius: 50%;
+  background-color: var(--color-superficie-alt);
+  color: var(--color-acento); /* currentColor lo usa el pulso */
+  transition: scale var(--transicion),
+              background-color var(--transicion),
+              border-color var(--transicion);
+}
+
+.punto__anio {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-suave);
+  transition: color var(--transicion);
+}
+
+.punto:hover .punto__marca {
+  scale: 1.3;
+  border-color: var(--color-secundario);
+}
+
+.punto:hover .punto__anio {
+  color: var(--color-texto);
+}
+
+/* Punto activo */
+#hito1:checked ~ .cronologia__pista .punto:nth-child(1) .punto__marca,
+#hito2:checked ~ .cronologia__pista .punto:nth-child(2) .punto__marca,
+#hito3:checked ~ .cronologia__pista .punto:nth-child(3) .punto__marca,
+#hito4:checked ~ .cronologia__pista .punto:nth-child(4) .punto__marca,
+#hito5:checked ~ .cronologia__pista .punto:nth-child(5) .punto__marca,
+#hito6:checked ~ .cronologia__pista .punto:nth-child(6) .punto__marca,
+#hito7:checked ~ .cronologia__pista .punto:nth-child(7) .punto__marca,
+#hito8:checked ~ .cronologia__pista .punto:nth-child(8) .punto__marca {
+  scale: 1.35;
+  border-color: var(--color-acento);
+  background-color: var(--color-secundario);
+  animation: pulso-punto 1.6s ease-out infinite;
+}
+
+#hito1:checked ~ .cronologia__pista .punto:nth-child(1) .punto__anio,
+#hito2:checked ~ .cronologia__pista .punto:nth-child(2) .punto__anio,
+#hito3:checked ~ .cronologia__pista .punto:nth-child(3) .punto__anio,
+#hito4:checked ~ .cronologia__pista .punto:nth-child(4) .punto__anio,
+#hito5:checked ~ .cronologia__pista .punto:nth-child(5) .punto__anio,
+#hito6:checked ~ .cronologia__pista .punto:nth-child(6) .punto__anio,
+#hito7:checked ~ .cronologia__pista .punto:nth-child(7) .punto__anio,
+#hito8:checked ~ .cronologia__pista .punto:nth-child(8) .punto__anio {
+  color: var(--color-secundario);
+}
+
+/* Foco de teclado (flechas izquierda/derecha sobre los radios) */
+#hito1:focus-visible ~ .cronologia__pista .punto:nth-child(1) .punto__marca,
+#hito2:focus-visible ~ .cronologia__pista .punto:nth-child(2) .punto__marca,
+#hito3:focus-visible ~ .cronologia__pista .punto:nth-child(3) .punto__marca,
+#hito4:focus-visible ~ .cronologia__pista .punto:nth-child(4) .punto__marca,
+#hito5:focus-visible ~ .cronologia__pista .punto:nth-child(5) .punto__marca,
+#hito6:focus-visible ~ .cronologia__pista .punto:nth-child(6) .punto__marca,
+#hito7:focus-visible ~ .cronologia__pista .punto:nth-child(7) .punto__marca,
+#hito8:focus-visible ~ .cronologia__pista .punto:nth-child(8) .punto__marca {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 4px;
+}
+
+/* La línea se rellena hasta el punto activo: (n - 1) / 6 */
+#hito2:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(0.1667); }
+#hito3:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(0.3333); }
+#hito4:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(0.5); }
+#hito5:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(0.6667); }
+#hito6:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(0.8333); }
+#hito7:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(1); }
+#hito8:checked ~ .cronologia__pista .cronologia__progreso { transform: scaleX(1); }
+
+/* 4. Línea temporal: hitos (carrusel) ------------------------ */
+.cronologia__ventana {
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.cronologia__hitos {
+  display: flex;
+  transition: transform var(--tiempo-hito) ease-in-out;
+}
+
+#hito2:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-100%); }
+#hito3:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-200%); }
+#hito4:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-300%); }
+#hito5:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-400%); }
+#hito6:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-500%); }
+#hito7:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-600%); }
+#hito8:checked ~ .cronologia__ventana .cronologia__hitos { transform: translateX(-700%); }
+
+.hito {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+  /* Los hitos inactivos no se leen ni reciben el foco */
+  visibility: hidden;
+  transition: visibility 0s linear var(--tiempo-hito);
+}
+
+/* Hito activo: visible y con las animaciones de entrada */
+#hito1:checked ~ .cronologia__ventana .hito:nth-child(1),
+#hito2:checked ~ .cronologia__ventana .hito:nth-child(2),
+#hito3:checked ~ .cronologia__ventana .hito:nth-child(3),
+#hito4:checked ~ .cronologia__ventana .hito:nth-child(4),
+#hito5:checked ~ .cronologia__ventana .hito:nth-child(5),
+#hito6:checked ~ .cronologia__ventana .hito:nth-child(6),
+#hito7:checked ~ .cronologia__ventana .hito:nth-child(7),
+#hito8:checked ~ .cronologia__ventana .hito:nth-child(8) {
+  visibility: visible;
+  transition-delay: 0s;
+  --entrada-imagen: entrar-portada 0.7s ease both;
+  --entrada-texto: subir-suave 0.6s ease 0.15s both;
+}
+
+.hito__cuerpo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--espacio-l);
+  padding: var(--espacio-l);
+}
+
+.hito__figura {
+  flex: 0 1 22rem;
+  transition: transform var(--transicion);
+}
+
+.hito__figura--panoramica {
+  --proporcion: 16 / 9;
+  flex-basis: 30rem;
+}
+
+.hito__figura:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.hito__imagen {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--proporcion, 1 / 1);
+  object-fit: cover;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  background-color: var(--color-superficie-alt);
+  animation: var(--entrada-imagen, none);
+}
+
+.hito__texto {
+  flex: 1 1 0;
+  min-width: 0;
+  animation: var(--entrada-texto, none);
+}
+
+.hito__anio {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-secundario);
+}
+
+.hito__titulo {
+  margin-bottom: var(--espacio-xs);
+  overflow-wrap: anywhere;
+}
+
+.hito__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--espacio-s);
+}
+
+.hito__datos li {
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background-color: var(--color-superficie-alt);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+/* Flechas anterior / siguiente */
+.hito__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding: 0 var(--espacio-l) var(--espacio-m);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--espacio-m);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--transicion),
+              border-color var(--transicion),
+              box-shadow var(--transicion);
+}
+
+.control:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-secundario);
+  box-shadow: var(--brillo);
+}
+
+.control--siguiente {
+  margin-left: auto;
+}
+
+.historia-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espacio-l);
+}
+
+/* 5. Media queries ------------------------------------------- */
+@media (max-width: 768px) {
+  .historia-intro {
+    padding-block: var(--espacio-l);
+  }
+
+  .hito__cuerpo {
+    flex-direction: column;
+    gap: var(--espacio-m);
+    padding: var(--espacio-m);
+  }
+
+  .hito__figura,
+  .hito__figura--panoramica {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .hito__texto {
+    width: 100%;
+  }
+
+  .hito__nav {
+    padding: 0 var(--espacio-m) var(--espacio-m);
+  }
+}
+
+@media (max-width: 480px) {
+  .punto__anio {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .control {
+    padding: 0 var(--espacio-s);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+  }
+>>>>>>> Stashed changes
 }
