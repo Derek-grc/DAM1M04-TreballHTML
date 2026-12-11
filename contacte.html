@@ -46,6 +46,108 @@
     </header>
 
     <main>
+        <section class="seccion contacto" aria-labelledby="contacto-titulo">
+            <div class="contenedor">
+
+                <div class="seccion__cabecera">
+                    <p class="subtitulo">Comunicación con la banda</p>
+                    <h1 id="contacto-titulo">Contacto</h1>
+                </div>
+
+                <div class="contacto__layout">
+
+                    <!-- DATOS DE CONTACTO Y MAPA -->
+                    <div class="contacto__info">
+                        <div class="contacto__datos">
+                            <h2>Información de contacto</h2>
+                            <p class="texto-suave">
+                                <strong>Dirección:</strong>  
+                                Las Vegas, Nevada
+                            </p>
+                            <p class="texto-suave">
+                                <strong>Teléfono:</strong>
+                                <a href="tel:123 456 789" class="contacto__enlace">123 456 789</a>
+                            </p>
+                            <p class="texto-suave">
+                                <strong>Correo electrónico:</strong>
+                                <a href="mailto:imaginedragonsstore@umgstores.com" class="contacto__enlace">imaginedragonsstore@umgstores.com</a>
+                            </p>
+                        </div>
+                        <br>
+                        <div class="contacto__mapa">
+                            <iframe
+                                class="contacto__iframe"
+                                src="https://www.google.com/maps?q=Las+Vegas,+NV&output=embed"
+                                title="Mapa de ubicación en Las Vegas"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                    <br>
+                    <!-- FORMULARIO DE CONTACTO -->
+                    <div class="contacto__formulario-caja">
+                        <h2>Envíanos un mensaje</h2>
+                        <form class="formulario" action="#" method="post">
+
+                            <div class="campo">
+                                <label for="nombre" class="campo__etiqueta">Nombre</label>
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    class="campo__control"
+                                    placeholder="Tu nombre completo"
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]{2,60}"
+                                    required>
+                                <span class="campo__ayuda">Solo letras y espacios (mínimo 2 caracteres).</span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefono" class="campo__etiqueta">Teléfono</label>
+                                <input
+                                    type="tel"
+                                    id="telefono"
+                                    name="telefono"
+                                    class="campo__control"
+                                    placeholder="+34 123 456 789"
+                                <span class="campo__ayuda">Introduce un número de teléfono válido.</span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="correo" class="campo__etiqueta">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    class="campo__control"
+                                    placeholder="tu.correo@ejemplo.com"
+                                    required>
+                                <span class="campo__ayuda">Escribe una dirección de correo válida.</span>
+                            </div>
+
+                            <div class="campo">
+                                <label for="mensaje" class="campo__etiqueta">Mensaje</label>
+                                <textarea
+                                    id="mensaje"
+                                    name="mensaje"
+                                    rows="5"
+                                    class="campo__control campo__control--textarea"
+                                    placeholder="Escribe aquí tu mensaje..."
+                                    minlength="10"
+                                    required></textarea>
+                                <span class="campo__ayuda">Mínimo 10 caracteres.</span>
+                            </div>
+
+                            <div class="campo__acciones">
+                                <button type="submit" class="boton boton--grande">Enviar mensaje</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
